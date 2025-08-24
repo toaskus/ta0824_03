@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TA 교류분석 진단 by 애스커스</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta property="og:title" content="TA 교류분석 진단 by 애스커스">
+    <meta property="og:description" content="교류분석(TA) 진단을 통해 자신의 에너지 유형을 알아보세요.">
+    <meta property="og:image" content="assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+</head>
+<body>
+    <!-- 인증 페이지 -->
+    <div id="auth-container" style="display: none;">
+        <div class="auth-content">
+            <div class="auth-header">
+                <div class="image-section">
+                    <img src="assets/images/main-image.png" alt="메인 이미지" class="main-image">
+                </div>
+            </div>
+            
+            <div class="auth-main">
+                <h2 class="auth-title">TA 교류분석 진단 <span class="duration">(약10분 소요)</span></h2>
+                <p class="auth-description">교류분석(TA)을 통해 자신의 에너지 유형을 알아보고<br>더 나은 인간관계를 만들어보세요<br><br>- 심리교육 전문 기관, (주)애스커스-</p>
+            </div>
+            
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="email">메일 주소</label>
+                    <input type="email" id="email" placeholder="example@company.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="auth-code">인증 코드 (6자리)</label>
+                    <input type="text" id="auth-code" placeholder="ABCD12" maxlength="6" required>
+                    <small class="form-help">대문자와 숫자로 구성된 6자리 코드를 입력하세요</small>
+                </div>
+                
+                <div class="form-actions">
+                    <button id="verify-button" onclick="verifyAuthCode()" class="btn-primary">
+                        <span class="btn-text">진단 시작하기</span>
+                        <span class="btn-loading" style="display: none;">확인 중...</span>
+                    </button>
+                </div>
+                
+                                <div id="auth-message" class="auth-message" style="display: none;"></div>
+            </div>
+            
+            <!-- 로고 섹션 -->
+            <div class="logo-section">
+                <img src="assets/images/logo.png" alt="로고" class="logo">
+            </div>
+        </div>
+    </div>
+
+    <!-- 퀴즈 컨테이너 -->
+    <div id="quiz-container" style="display: none;">
+        <h1>교류분석 에고그램 진단</h1>
+        <div id="question-container"></div>
+        <div id="progress-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="current-question">1</span> / <span id="total-questions">50</span> 문항
+                </div>
+            </div>
+            <button id="prev-button" onclick="previousQuestion()" class="btn-secondary" style="display: none;">
+                이전
+            </button>
+        </div>
+    </div>
+    
+    <!-- 답변 기준 안내 -->
+    <div id="answer-guideline" style="display: none;">
+        <div class="guideline-content">
+            <p><strong>답변 기준</strong></p>
+            <p>10회의 상황에서</p>
+            <p>항상 그렇다: 8회 이상 | 자주 그렇다: 5회 ~ 8회 | 가끔 그렇다: 2회 ~ 5회 | 전혀 그렇지 않다: 2회 이하</p>
+        </div>
+    </div>
+    
+    <!-- 결과 컨테이너 -->
+    <div id="result-container" style="display: none;"></div>
+    
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

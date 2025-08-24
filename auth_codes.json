@@ -1,0 +1,20 @@
+{
+  "mission7777@hanmail.net": {
+    "code": "A91S48",
+    "created_at": "2025-08-24T18:17:05.629855",
+    "expires_at": "2025-08-25T18:17:05.629792",
+    "attempts": 0,
+    "max_attempts": 5,
+    "is_verified": false,
+    "verified_at": null
+  },
+  "socialbroker@yonsei.ac.kr": {
+    "code": "623L2C",
+    "created_at": "2025-08-24T18:17:05.630100",
+    "expires_at": "2025-08-25T18:17:05.630078",
+    "attempts": 0,
+    "max_attempts": 5,
+    "is_verified": false,
+    "verified_at": null
+  }
+}

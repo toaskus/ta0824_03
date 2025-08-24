@@ -207,9 +207,7 @@ function showExistingResult() {
                 <p>${formatAdviceText(existingResult.gpt_advice)}</p>
             </div>
         </div>
-        <div style="margin-top: 20px; text-align: center;">
-            <button onclick="downloadPDF()" class="btn-primary">PDF로 다운 받기</button>
-        </div>
+
         <div style="margin-top: 40px; text-align: center; padding: 20px; border-top: 2px solid #e2e8f0;">
             <p style="font-size: 16px; color: #718096; margin: 0;">
                 - 심리교육 전문 기관, (주)애스커스 -
@@ -277,104 +275,10 @@ function showExistingResult() {
     });
 }
 
-// PDF 다운로드 함수
-async function downloadPDF() {
-    try {
-        // PDF 생성 시 버튼을 임시로 숨기기
-        const downloadBtn = document.querySelector('button[onclick="downloadPDF()"]');
-        const originalDisplay = downloadBtn.style.display;
-        downloadBtn.style.display = 'none';
-        
-        // 결과 컨테이너를 캡처
-        const resultElement = document.getElementById('result-container');
-        
-        // html2canvas로 결과 페이지를 이미지로 변환
-        const canvas = await html2canvas(resultElement, {
-            scale: 2, // 고해상도
-            useCORS: true,
-            allowTaint: true,
-            backgroundColor: '#ffffff'
-        });
-        
-        // jsPDF 인스턴스 생성
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF('p', 'mm', 'a4');
-        
-        // PDF 크기 계산
-        const imgWidth = 210; // A4 너비 (mm)
-        const pageHeight = 295; // A4 높이 (mm)
-        const imgHeight = (canvas.height * imgWidth) / canvas.width;
-        let heightLeft = imgHeight;
-        let position = 0;
-        
-        // 첫 페이지 추가
-        pdf.addImage(canvas, 'PNG', 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
-        
-        // 여러 페이지가 필요한 경우 추가
-        while (heightLeft >= 0) {
-            position = heightLeft - imgHeight;
-            pdf.addPage();
-            pdf.addImage(canvas, 'PNG', 0, position, imgWidth, imgHeight);
-            heightLeft -= pageHeight;
-        }
-        
-        // 파일명 생성 (현재 날짜 + 시간)
-        const now = new Date();
-        const dateStr = now.toISOString().slice(0, 10).replace(/-/g, '');
-        const timeStr = now.toTimeString().slice(0, 8).replace(/:/g, '');
-        const filename = `TA_진단결과_${dateStr}_${timeStr}.pdf`;
-        
-        // PDF 다운로드
-        pdf.save(filename);
-        
-        // 성공 메시지
-        showDownloadMessage('PDF가 성공적으로 다운로드되었습니다!', 'success');
-        
-    } catch (error) {
-        console.error('PDF 생성 오류:', error);
-        showDownloadMessage('PDF 생성 중 오류가 발생했습니다.', 'error');
-    } finally {
-        // 버튼을 다시 표시
-        const downloadBtn = document.querySelector('button[onclick="downloadPDF()"]');
-        downloadBtn.style.display = originalDisplay;
-    }
-}
 
-// 다운로드 메시지 표시
-function showDownloadMessage(message, type) {
-    // 기존 메시지가 있으면 제거
-    const existingMessage = document.querySelector('.download-message');
-    if (existingMessage) {
-        existingMessage.remove();
-    }
-    
-    // 새 메시지 생성
-    const messageDiv = document.createElement('div');
-    messageDiv.className = `download-message ${type}`;
-    messageDiv.textContent = message;
-    messageDiv.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 12px 20px;
-        border-radius: 8px;
-        color: white;
-        font-weight: 500;
-        z-index: 1000;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        ${type === 'success' ? 'background-color: #4CAF50;' : 'background-color: #f44336;'}
-    `;
-    
-    document.body.appendChild(messageDiv);
-    
-    // 3초 후 자동 제거
-    setTimeout(() => {
-        if (messageDiv.parentNode) {
-            messageDiv.remove();
-        }
-    }, 3000);
-}
+
+
+
 
 function displayQuestion() {
     if (currentQuestion < questions.length) {
@@ -771,10 +675,7 @@ async function calculateResult() {
             </div>
         </div>
 
-              <!-- PDF 다운로드 버튼 추가 -->
-        <div style="margin-top: 30px; text-align: center;">
-            <button onclick="downloadPDF()" class="btn-primary">PDF로 다운 받기</button>
-        </div>
+
         
         <!-- 회사 정보 추가 -->
         <div style="margin-top: 40px; text-align: center; padding: 20px; border-top: 2px solid #e2e8f0;">
